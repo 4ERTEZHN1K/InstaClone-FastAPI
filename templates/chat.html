@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-gray-50 h-screen flex flex-col">
+    <div class="bg-white p-4 border-b flex items-center">
+        <a href="/direct" class="mr-4 text-xl">←</a>
+        <img src="{{ friend.avatar_url }}" class="w-10 h-10 rounded-full object-cover mr-3">
+        <span class="font-bold">{{ friend.username }}</span>
+    </div>
+    <div class="flex-1 overflow-y-auto p-4 space-y-3">
+        {% for m in messages %}
+        <div class="flex {% if m.sender_id == user.id %}justify-end{% endif %}">
+            <div class="p-3 rounded-lg max-w-xs {% if m.sender_id == user.id %}bg-blue-500 text-white{% else %}bg-gray-200 text-black{% endif %}">
+                {{ m.content }}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <form action="/send/{{ friend.id }}" method="post" class="p-4 bg-white border-t flex">
+        <input type="text" name="content" placeholder="Повідомлення..." class="flex-1 border rounded-full px-4 outline-none" required>
+        <button type="submit" class="ml-2 text-blue-500 font-bold px-4">➡</button>
+    </form>
+</body>
+</html>

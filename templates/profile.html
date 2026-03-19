@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-gray-50">
+    <nav class="bg-white border-b p-3 mb-6 flex justify-between px-10 items-center">
+        <a href="/" class="font-bold text-xl text-blue-600">InstaClone</a>
+        <a href="/" class="text-gray-500 text-sm">Головна</a>
+    </nav>
+    <div class="max-w-2xl mx-auto p-4">
+        <div class="flex items-center space-x-10 mb-10 border-b pb-10">
+            <div class="relative group">
+                <img src="{{ profile_user.avatar_url }}" class="w-32 h-32 rounded-full border object-cover">
+                {% if rel_status == 'self' %}
+                <form action="/update_avatar" method="post" enctype="multipart/form-data" class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 bg-black/40 rounded-full transition-opacity cursor-pointer">
+                    <label class="text-white text-[10px] font-bold cursor-pointer">ЗМІНИТИ<input type="file" name="file" class="hidden" onchange="this.form.submit()"></label>
+                </form>
+                {% endif %}
+            </div>
+            <div class="flex-1">
+                <div class="flex items-center space-x-4 mb-4">
+                    <h2 class="text-2xl font-light">{{ profile_user.username }}</h2>
+                    {% if rel_status == 'self' %}
+                        <button onclick="document.getElementById('edit-box').classList.toggle('hidden')" class="border px-4 py-1 rounded text-sm font-bold">Змінити нік</button>
+                    {% elif rel_status == 'none' %}
+                        <form action="/add_friend/{{ profile_user.id }}" method="post"><button class="bg-blue-500 text-white px-4 py-1 rounded text-sm font-bold">Додати</button></form>
+                    {% elif rel_status == 'pending' %}
+                        <button class="bg-gray-200 text-gray-400 px-4 py-1 rounded text-sm font-bold" disabled>Очікується</button>
+                    {% elif rel_status == 'accepted' %}
+                        <a href="/messages/{{ profile_user.id }}" class="bg-blue-500 text-white px-4 py-1 rounded text-sm font-bold">Написати</a>
+                    {% endif %}
+                </div>
+                <div id="edit-box" class="hidden mb-4 bg-gray-100 p-2 rounded">
+                    <form action="/update_username" method="post" class="flex space-x-2">
+                        <input type="text" name="new_username" placeholder="Новий нік" class="border p-1 text-sm rounded outline-none" required>
+                        <button type="submit" class="bg-green-500 text-white px-2 py-1 rounded text-xs">OK</button>
+                    </form>
+                </div>
+                <div class="text-gray-600"><b>{{ posts|length }}</b> постів</div>
+            </div>
+        </div>
+        <div class="grid grid-cols-3 gap-1">{% for p in posts %}<img src="{{ p.image_url }}" class="aspect-square object-cover w-full">{% endfor %}</div>
+    </div>
+</body>
+</html>
